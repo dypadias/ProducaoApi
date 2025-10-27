@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Produção</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 95vh; background-color: #f4f4f4; }
+        .chart-container { width: 80%; max-width: 900px; }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <canvas id="temperatureChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+
+    <script>
+        const ctx = document.getElementById('temperatureChart');
+        let chart; // Variável para guardar nosso gráfico
+
+        // A função principal que busca os dados e atualiza o gráfico
+        async function fetchDataAndUpdateChart() {
+            try {
+                // 1. FAZ A CHAMADA PARA A NOSSA API
+                // ATENÇÃO: Use o IP e a porta corretos da sua API!
+                const apiUrl = 'http://192.168.0.9:5190/leituras/temperatura';
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                // Os dados vêm do mais novo para o mais antigo, vamos inverter para o gráfico
+                data.reverse();
+
+                // 2. PREPARA OS DADOS PARA O GRÁFICO
+                const labels = data.map(item => new Date(item.horarioLeitura)); // Eixo X (Horários)
+                const values = data.map(item => item.valor); // Eixo Y (Temperaturas)
+
+                // 3. CRIA OU ATUALIZA O GRÁFICO
+                if (chart) {
+                    // Se o gráfico já existe, apenas atualiza os dados
+                    chart.data.labels = labels;
+                    chart.data.datasets[0].data = values;
+                    chart.update();
+                } else {
+                    // Se é a primeira vez, cria o gráfico
+                    chart = new Chart(ctx, {
+                        type: 'line', // Tipo do gráfico
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Temperatura (°C)',
+                                data: values,
+                                borderColor: 'rgb(255, 99, 132)',
+                                backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                                tension: 0.1
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                x: {
+                                    type: 'time', // Diz ao Chart.js que o eixo X é baseado em tempo
+                                    time: {
+                                        tooltipFormat: 'dd/MM/yyyy HH:mm:ss',
+                                        displayFormats: {
+                                            minute: 'HH:mm'
+                                        }
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Horário da Leitura'
+                                    }
+                                },
+                                y: {
+                                    beginAtZero: false,
+                                    title: {
+                                        display: true,
+                                        text: 'Temperatura em Celsius'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Monitoramento de Temperatura em Tempo Real'
+                                }
+                            }
+                        }
+                    });
+                }
+
+                console.log('Gráfico atualizado com sucesso!', new Date());
+
+            } catch (error) {
+                console.error('Erro ao buscar dados ou atualizar o gráfico:', error);
+            }
+        }
+
+        // Roda a função pela primeira vez
+        fetchDataAndUpdateChart();
+
+        // Configura para rodar a função a cada 10 segundos
+        setInterval(fetchDataAndUpdateChart, 10000);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "yFeZ76qzvOz2G6dA6XGyX15p0AXCwFGcg9EN2VrWJ+o=",
+  "Source": "ProducaoApi",
+  "BasePath": "_content/ProducaoApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ProducaoApi\\wwwroot",
+      "Source": "ProducaoApi",
+      "ContentRoot": "C:\\Projetos\\ProducaoApi\\wwwroot\\",
+      "BasePath": "_content/ProducaoApi",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Projetos\\ProducaoApi\\wwwroot\\index.html",
+      "SourceId": "ProducaoApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Projetos\\ProducaoApi\\wwwroot\\",
+      "BasePath": "_content/ProducaoApi",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}
